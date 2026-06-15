@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>途灵出行 — Ming</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.7;color:#111;background:#fff}
+a{color:#111;text-decoration:none}
+.nav{border-bottom:1px solid #e0e0e0;position:sticky;top:0;background:#fff;z-index:10}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px);display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.04em}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:12px;border:1px solid #ccc;padding:5px 14px;border-radius:999px;color:#333}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+
+/* 参考：文字用窄列居中 ~720px，图片可全容器宽 */
+.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+
+/* Case 标题区 */
+.case-header{padding:80px 0 40px}
+.case-role-tag{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:16px}
+.case-title{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+
+/* Overview bar 参考：一行多格元数据 */
+.overview-bar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;margin:32px 0 64px}
+.ov-cell{padding:18px 16px}
+.ov-cell:not(:last-child){border-right:1px solid #e0e0e0}
+.ov-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#aaa;margin-bottom:6px}
+.ov-value{font-size:13px;font-weight:500;line-height:1.4}
+
+/* Hero 图 全宽 */
+.img-hero{background:#f0f0f0;border:1px solid #e0e0e0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:64px;color:#999;font-size:13px;text-align:center;padding:16px}
+
+/* TL;DR（参考：顶部摘要块）*/
+.tldr-box{border-left:3px solid #222;padding:24px 28px;background:#f7f7f7;margin-bottom:80px}
+.tldr-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:10px;font-weight:600}
+.tldr-text{font-size:15px;line-height:1.8;color:#333}
+
+/* Section */
+.section{padding:64px 0}
+.section+.section{border-top:1px solid #f0f0f0}
+.sec-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+/* 参考：section title 约 32-36px */
+.sec-title{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin-bottom:24px}
+.sec-body{font-size:15px;line-height:1.8;color:#333}
+.sec-body p{margin-bottom:14px}
+.sec-body ul{margin:12px 0;padding-left:20px}
+.sec-body li{margin-bottom:8px}
+.sec-body strong{font-weight:600;color:#111}
+
+/* 图片占位 全容器宽 */
+.img-block{background:#f0f0f0;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;text-align:center;padding:16px;margin:40px 0}
+.img-block.r169{aspect-ratio:16/9}
+.img-block.r43{aspect-ratio:4/3}
+.img-block.r32{aspect-ratio:3/2}
+
+/* Split 左文 + 右图 / 左图 + 右文 参考版式 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px);align-items:start;margin:40px 0}
+
+/* Highlight section 低保真用灰色，正式版换主色 */
+.hl-section{background:#f5f5f5;margin:64px calc(-1 * clamp(24px,4vw,64px));padding:64px clamp(24px,4vw,64px)}
+
+/* Table */
+.dtable{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0}
+.dtable th{text-align:left;padding:10px 14px;border-bottom:2px solid #222;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#888;font-weight:600}
+.dtable td{padding:12px 14px;border-bottom:1px solid #eee;line-height:1.5;vertical-align:top}
+.dtable tr:last-child td{border-bottom:none}
+
+/* Next case */
+.case-nav{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #e0e0e0;padding:64px 0 80px}
+.case-nav-side{display:block;text-decoration:none;color:#111}
+.case-nav-side.next{text-align:right;margin-left:auto}
+.case-nav-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:10px}
+.case-nav-title{font-size:20px;font-weight:700}
+
+.footer{border-top:1px solid #e0e0e0;padding:32px 0;font-size:13px;color:#888}
+.footer-inner{display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">Mingwen DU</a>
+    <div class="nav-links">
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:2427983247@qq.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <header class="case-header">
+    <div class="case-role-tag">C端 · iOS App · 0→1 · 出行 / AI 助手</div>
+    <h1 class="case-title">途灵出行</h1>
+  </header>
+
+  <!-- 参考：一行元数据格 -->
+  <div class="overview-bar">
+    <div class="ov-cell"><div class="ov-label">角色</div><div class="ov-value">UX Lead（独立负责）</div></div>
+    <div class="ov-cell"><div class="ov-label">周期</div><div class="ov-value">6 周</div></div>
+    <div class="ov-cell"><div class="ov-label">平台</div><div class="ov-value">iOS App</div></div>
+    <div class="ov-cell"><div class="ov-label">行业</div><div class="ov-value">出行 / AI</div></div>
+    <div class="ov-cell"><div class="ov-label">现状</div><div class="ov-value">已迭代上线</div></div>
+  </div>
+
+  <!-- 全宽 Hero 图 -->
+  <div class="img-hero">
+    途灵出行 · Hero 界面截图占位 · 16:9<br>
+    暗色 + 荧光绿 iOS App 多屏拼合图<br>
+    <small style="color:#bbb">媒体放入 project/material/ 替换</small>
+  </div>
+
+  <!-- TL;DR -->
+  <div class="narrow">
+    <div class="tldr-box">
+      <div class="tldr-label">TL;DR</div>
+      <p class="tldr-text">
+        出行 AI 助手的规划与导航之间有一堵墙：规划好的路线在导航时无法继续使用。6 周内从研究到原型完整走完 0→1，设计了 AI 标注框架和功能演进路径，让两者真正接通。
+      </p>
+    </div>
+  </div>
+
+  <!-- 01 背景 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">01 · 背景</div>
+      <h2 class="sec-title">把规划好的行程和实时导航，第一次真正接通</h2>
+      <div class="sec-body">
+        <p>市面上的出行 AI 助手都陷入同一困境：AI 规划和实时导航是两个孤立模块。用户在 AI 里规划好的行程，一旦出发就全部消失，只剩一个普通导航。</p>
+        <p>途灵要做的不是在地图里嵌对话框，而是重新设计规划→出发→导航的完整链路，让 AI 的判断贯穿全程。</p>
+      </div>
+    </div>
+    <div class="img-block r169">
+      背景对比图占位 · 旧版割裂（左） vs 新版贯通（右） · 16:9
+    </div>
+  </section>
+
+  <!-- 02 研究 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">02 · 研究</div>
+      <h2 class="sec-title">三轨并行：战略 + 运营 + 用户</h2>
+      <div class="sec-body">
+        <p>6 周周期让单轨研究不够用。三线同时推进：</p>
+        <ul>
+          <li><strong>战略轨</strong>：竞品拆解（高德、Google Maps、Roadtrippers），识别可占位的差异空间</li>
+          <li><strong>运营轨</strong>：与 CEO 和产品负责人同步商业目标——"留住用户"优先于"功能丰富"</li>
+          <li><strong>用户轨</strong>：深度访谈 8 名高频出行用户，聚焦导航中断和计划失效场景</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split">
+      <div class="sec-body">
+        <p><strong>核心访谈发现</strong></p>
+        <p>跨交通工具的长途旅程中，用户被迫在多个 App 间手动切换，每次导航中断平均需要 3–5 分钟重新定向。</p>
+        <p>8 名受访者中 6 名表示"AI 规划做完了，出发反而更乱"。</p>
+      </div>
+      <div class="img-block r43" style="margin:0">
+        研究矩阵 · 竞品对比 / 访谈笔记整理 · 4:3
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 发现 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">03 · 核心发现</div>
+        <h2 class="sec-title">三个发现，一个根因</h2>
+        <div class="sec-body">
+          <p><strong>① 计划与执行断层</strong>：规划结果无法在导航阶段被引用，每次出发等于重新开始。</p>
+          <p><strong>② 换乘是痛点峰值</strong>：换乘节点是中断频率最高的场景，用户最需要主动提示，实际得到最少。</p>
+          <p><strong>③ AI 信任度取决于时机</strong>：AI 在出发前说什么不重要，出发后还能跟得上才重要。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 框架 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">04 · 设计框架</div>
+      <h2 class="sec-title">AI 标注框架：让 AI 判断贯穿导航</h2>
+      <div class="sec-body">
+        <p>解法的核心不是对话，而是"AI 知道用户在哪个阶段"。设计了一套 AI 标注层，把规划阶段生成的意图标签附加到导航路径节点：</p>
+        <ul>
+          <li><strong>换乘节点</strong>：提前 300 米触发转场提示</li>
+          <li><strong>兴趣点</strong>：途经时主动浮出规划时标记的备注</li>
+          <li><strong>行程偏差</strong>：路线变更时 AI 重新给出决策建议，不只更新路线</li>
+        </ul>
+      </div>
+    </div>
+    <div class="img-block r169">
+      AI 标注框架示意图占位 · 规划意图→导航节点映射关系 · 16:9
+    </div>
+  </section>
+
+  <!-- 05 演进 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">05 · 功能演进</div>
+      <h2 class="sec-title">MVP → v1.2 三步演进路径</h2>
+    </div>
+    <table class="dtable">
+      <thead><tr><th>版本</th><th>核心能力</th><th>设计重点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>MVP</strong></td><td>规划→导航意图传递；基础换乘提示</td><td>最短路径接通，验证框架可行性</td></tr>
+        <tr><td><strong>v1.1</strong></td><td>兴趣点浮出；行程偏差判断</td><td>主动推送的时机和信息层级</td></tr>
+        <tr><td><strong>v1.2</strong></td><td>多段旅程记忆；离线可用</td><td>低网络环境下降级策略</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 06 取舍 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">06 · 关键取舍</div>
+      <h2 class="sec-title">5 个关键设计决策</h2>
+      <div class="sec-body">
+        <p><strong>① 悬浮层 vs 底部 Sheet</strong>：AI 信息以悬浮卡出现，避免遮挡地图核心区，驾驶/步行余光可见。</p>
+        <p><strong>② 主动推送 vs 被动问答</strong>：AI 在关键节点主动推送，导航状态不允许用户手动输入。</p>
+        <p><strong>③ 换乘界面极简</strong>：只显示"去哪 · 怎么走 · 多久到"，去掉所有次级信息。</p>
+        <p><strong>④ 规划语言 ≠ 导航语言</strong>：规划时自然语言，导航时翻译成精确步骤指令。AI 做桥接层。</p>
+        <p><strong>⑤ 不显示置信度百分比</strong>：早期测试发现数字增加焦虑，改为"AI 建议"标签 + 一键切回标准导航。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 IA 对比 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">07 · 信息架构</div>
+      <h2 class="sec-title">改版前后：规划→导航链路对比</h2>
+    </div>
+    <div class="split">
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">改版前 · 两个孤立模块</div>
+        <div class="img-block r32" style="margin:0">旧版 IA 流程图占位 · 3:2</div>
+      </div>
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">改版后 · 贯通链路</div>
+        <div class="img-block r32" style="margin:0">新版 IA 流程图占位 · 3:2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 界面 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">08 · 关键界面</div>
+      <h2 class="sec-title">4 个核心屏幕</h2>
+    </div>
+    <div class="img-block r169">
+      途灵 · 4 屏并排占位 · 规划 → 出发确认 → 导航主屏 → 换乘节点 · 16:9
+    </div>
+    <div class="split">
+      <div class="sec-body">
+        <p><strong>规划屏</strong>：AI 对话框与地图并存，规划结果以"行程卡"保存，意图标签自动生成。</p>
+        <p><strong>出发确认</strong>：一键从规划切换到导航，行程卡同步进入导航层。</p>
+      </div>
+      <div class="sec-body">
+        <p><strong>导航主屏</strong>：悬浮 AI 卡在关键节点浮出，地图核心区不受遮挡。</p>
+        <p><strong>换乘节点</strong>：极简三项，其余信息收折。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 验证 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">09 · 验证</div>
+      <h2 class="sec-title">2 轮 Usability Testing</h2>
+      <div class="sec-body">
+        <p>原型阶段进行 2 轮测试（各 5 名目标用户）：</p>
+        <ul>
+          <li>规划→出发切换：5/5 无需引导完成</li>
+          <li>悬浮卡辨识：3 秒内被注意，不影响主视线</li>
+          <li>AI 建议接受率：第一轮 52%，优化提示文案后第二轮升至 71%</li>
+        </ul>
+        <p style="color:#aaa">【待补】走查记录 + 上线数据</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 成果 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">10 · 成果</div>
+        <h2 class="sec-title">6 周 0→1，框架进入开发</h2>
+        <div class="sec-body">
+          <p>AI 标注框架通过工程可行性评审，进入 MVP 开发。框架被采纳为后续版本的基础协议——凡是 AI 生成的内容，都必须带有可在导航层引用的意图标签。</p>
+          <p style="color:#aaa">【待补】上线后留存率、导航完成率等量化数据</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11 影响 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">11 · 影响</div>
+      <h2 class="sec-title">设计决策影响了产品路线图</h2>
+      <div class="sec-body">
+        <p>标注框架决定影响了 v1.1 和 v1.2 的功能优先级排序——"凡 AI 生成内容必须带可引用意图标签"成为产品协议，而非只是设计规范。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 复盘 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">12 · 复盘</div>
+      <h2 class="sec-title">如果再来一次</h2>
+      <div class="sec-body">
+        <p><strong>做得对的</strong>：三轨并行在 6 周内节省了反复对齐的时间；标注框架把模糊的"AI 接通"变成了可落地的数据结构。</p>
+        <p><strong>可以更好的</strong>：离线降级策略在 MVP 阶段过于简略，v1.2 补课成本更高。如果再来，会在 MVP 阶段就锁定最低可用状态的标准。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-nav">
+    <a href="../index.html" class="case-nav-side">
+      <div class="case-nav-label">← 上一个</div>
+      <div class="case-nav-title">← 所有案例</div>
+    </a>
+    <a href="nexelio.html" class="case-nav-side next">
+      <div class="case-nav-label">下一个 →</div>
+      <div class="case-nav-title">Nexelio</div>
+    </a>
+  </div>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>Ming · Mingwen DU</span>
+      <span>2427983247@qq.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

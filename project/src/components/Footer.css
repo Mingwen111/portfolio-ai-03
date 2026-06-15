@@ -1,0 +1,27 @@
+.footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-7) 0;
+  margin-top: var(--space-9);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-name {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.footer-back {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast);
+}
+
+.footer-back:hover {
+  color: var(--color-text-primary);
+}

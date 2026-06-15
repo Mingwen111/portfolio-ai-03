@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Ming</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.65;color:#111;background:#fff}
+a{color:#111}
+.container{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+.nav{border-bottom:1px solid #e0e0e0;position:sticky;top:0;background:#fff;z-index:10}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px);display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.04em;text-decoration:none;color:#111}
+.nav-links{display:flex;gap:8px;list-style:none}
+.nav-links a{font-size:12px;border:1px solid #e0e0e0;padding:5px 14px;border-radius:999px;color:#555;text-decoration:none}
+.placeholder{background:#f0f0f0;border:1px dashed #ccc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;text-align:center}
+.placeholder span{font-size:12px;color:#888}
+.placeholder span:first-child{font-weight:600;font-size:13px;color:#555}
+
+/* ABOUT PAGE */
+.about-header{padding:64px 0 48px;border-bottom:1px solid #ccc}
+.about-grid{display:grid;grid-template-columns:200px 1fr;gap:56px;align-items:start}
+.about-name{font-size:32px;font-weight:700;margin-bottom:8px}
+.about-role{font-size:16px;color:#555;margin-bottom:16px}
+.about-positioning{font-size:16px;line-height:1.6;color:#333}
+.section{padding:48px 0;border-bottom:1px solid #e0e0e0}
+.section h2{font-size:22px;font-weight:600;margin-bottom:24px}
+.section h3{font-size:16px;font-weight:600;margin-bottom:12px;margin-top:28px;color:#333}
+.section p{margin-bottom:16px;line-height:1.7;color:#333}
+.section ul{margin-left:24px;margin-bottom:16px}
+.section li{margin-bottom:8px;line-height:1.6;color:#333}
+
+/* CAREER ARC */
+.career-arc{display:flex;flex-direction:column;gap:0}
+.arc-item{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid #f0f0f0}
+.arc-item:last-child{border-bottom:none}
+.arc-year{font-size:13px;color:#999;font-weight:500}
+.arc-content{}
+.arc-title{font-size:16px;font-weight:600;margin-bottom:4px}
+.arc-desc{font-size:14px;color:#555;line-height:1.6}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:8px}
+.skill-block{border:1px solid #e0e0e0;padding:20px}
+.skill-block h4{font-size:14px;font-weight:600;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;font-size:12px;color:#555}
+.skill-block ul{list-style:none;padding:0}
+.skill-block li{font-size:14px;color:#333;padding:4px 0;border-bottom:1px solid #f0f0f0}
+.skill-block li:last-child{border-bottom:none}
+.tools-row{margin-top:24px;padding:16px;background:#f5f5f5;border:1px solid #e0e0e0;font-size:14px;color:#555}
+
+/* CTA */
+.cta-row{margin-top:40px;display:flex;gap:24px;align-items:center}
+.btn-outline{display:inline-block;border:1px solid #111;padding:10px 24px;font-size:14px;text-decoration:none;color:#111}
+.btn-text{font-size:14px;text-decoration:underline;color:#555}
+
+.footer{padding:40px 0;border-top:1px solid #ccc;margin-top:0}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#666}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Mingwen DU</a>
+    <div class="nav-links">
+      <a href="index.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="mailto:2427983247@qq.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <section class="about-header">
+      <div class="about-grid">
+        <div>
+          <div class="placeholder" style="aspect-ratio:1/1">
+            <span>头像占位 · 1:1</span>
+            <span>圆形或方形</span>
+          </div>
+        </div>
+        <div>
+          <h1 class="about-name">Mingwen DU（Ming）</h1>
+          <p class="about-role">UX/UI Designer · 自由设计师，2024.09 至今</p>
+          <p class="about-positioning">善于在复杂与混乱的信息中提炼结构，将模糊需求转化为清晰、可执行的用户体验方案。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Career Arc · 职业弧线</h2>
+      <div class="career-arc">
+        <div class="arc-item">
+          <div class="arc-year">2018 – 2022</div>
+          <div class="arc-content">
+            <div class="arc-title">环境艺术设计专业 · 河南理工大学</div>
+            <div class="arc-desc">空间感知 + 视觉结构训练。建立了对「信息在空间中如何组织」的基础认知。</div>
+          </div>
+        </div>
+        <div class="arc-item">
+          <div class="arc-year">2023.03 – 2024.09</div>
+          <div class="arc-content">
+            <div class="arc-title">技术员 · 水电六局西北分局</div>
+            <div class="arc-desc">跨部门协作 + 项目落地经验。在工程场景下学会了如何在多方约束下推进复杂项目落地——这不是 UX 的课题，但和 UX 的问题结构相同。</div>
+          </div>
+        </div>
+        <div class="arc-item">
+          <div class="arc-year">2024.09 – 今</div>
+          <div class="arc-content">
+            <div class="arc-title">自学转型 · 自由 UX/UI 设计师</div>
+            <div class="arc-desc">持续输出 4 个完整项目，覆盖 C 端 0→1、B2B 企业级 SaaS、品牌改版、营销官网。转型不是从零开始，是把空间设计的「结构化思维」迁移到信息架构与用户体验。</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;padding:24px;background:#f5f5f5;border-left:3px solid #ccc">
+        <p style="font-size:15px;color:#333;line-height:1.7">「环境艺术 → 技术员 → UX 设计师」这条路线不是绕弯，是积累。每一段都贡献了一种处理复杂信息的方式，最终落脚在 UX：把混乱变成可执行的结构。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Core Differentiator · 核心差异化</h2>
+      <p>4 个项目，4 种「模糊」：</p>
+      <ul style="margin-top:16px;margin-left:24px">
+        <li style="margin-bottom:12px;line-height:1.7"><strong>途灵出行</strong>：把「规划」与「执行」之间无人解决的产品边界空隙找出来，从零建立产品</li>
+        <li style="margin-bottom:12px;line-height:1.7"><strong>Nexelio</strong>：把两个角色各知道一半的协作断层，梳理成可落地的 MVP 信息架构</li>
+        <li style="margin-bottom:12px;line-height:1.7"><strong>焕芯换电</strong>：把品牌认知断层（45% 用户认不出 LOGO）转化为系统化的视觉改版</li>
+        <li style="margin-bottom:12px;line-height:1.7"><strong>iShipping</strong>：把官网「告知逻辑」切换成「转化逻辑」，每一屏消除一个注册顾虑</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Capabilities · 能力方向</h2>
+      <div class="skills-grid">
+        <div class="skill-block">
+          <h4>UX Research</h4>
+          <ul>
+            <li>半结构式用户访谈</li>
+            <li>竞品分析</li>
+            <li>问卷调研</li>
+            <li>PEST 分析</li>
+            <li>可用性测试 / 原型走查</li>
+          </ul>
+        </div>
+        <div class="skill-block">
+          <h4>Information Architecture</h4>
+          <ul>
+            <li>用户旅程图</li>
+            <li>IA 树 / 站点地图</li>
+            <li>流程图</li>
+            <li>HMW 框架</li>
+            <li>故事板 / 任务流</li>
+          </ul>
+        </div>
+        <div class="skill-block">
+          <h4>Product Design</h4>
+          <ul>
+            <li>0→1 产品设计（C端 / B端）</li>
+            <li>改版设计</li>
+            <li>移动端 iOS / 微信小程序</li>
+            <li>B2B SaaS / 营销官网</li>
+            <li>设计规范 + 组件交付</li>
+          </ul>
+        </div>
+        <div class="skill-block">
+          <h4>Visual Design</h4>
+          <ul>
+            <li>品牌重塑 + LOGO 设计</li>
+            <li>视觉系统 / 设计语言</li>
+            <li>界面工艺 / Before-After</li>
+            <li>IP 形象设计</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tools-row">
+        <strong>工具栈：</strong> Figma（主力）· Photoshop · Axure · 3Dmax · ProcessOn
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none">
+      <h2>Get in Touch · 联系方式</h2>
+      <p>目前处于 Available 状态，欢迎洽谈 UX Designer / Product Designer 相关机会。</p>
+      <div class="cta-row">
+        <a href="mailto:2427983247@qq.com" class="btn-outline">发送邮件</a>
+        <span style="color:#555;font-size:14px">或拨打 176-3911-3972</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span>Ming · Mingwen DU</span>
+      <a href="index.html" style="font-size:14px;text-decoration:none;color:#555">← Back to Work</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

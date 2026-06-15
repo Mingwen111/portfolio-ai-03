@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>焕芯换电 — Ming</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.7;color:#111;background:#fff}
+a{color:#111;text-decoration:none}
+.nav{border-bottom:1px solid #e0e0e0;position:sticky;top:0;background:#fff;z-index:10}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px);display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.04em}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:12px;border:1px solid #ccc;padding:5px 14px;border-radius:999px;color:#333}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+.case-header{padding:80px 0 40px}
+.case-role-tag{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:16px}
+.case-title{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+.overview-bar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;margin:32px 0 64px}
+.ov-cell{padding:18px 16px}
+.ov-cell:not(:last-child){border-right:1px solid #e0e0e0}
+.ov-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#aaa;margin-bottom:6px}
+.ov-value{font-size:13px;font-weight:500;line-height:1.4}
+.img-hero{background:#f0f0f0;border:1px solid #e0e0e0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:64px;color:#999;font-size:13px;text-align:center;padding:16px}
+.tldr-box{border-left:3px solid #222;padding:24px 28px;background:#f7f7f7;margin-bottom:80px}
+.tldr-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:10px;font-weight:600}
+.tldr-text{font-size:15px;line-height:1.8;color:#333}
+.section{padding:64px 0}
+.section+.section{border-top:1px solid #f0f0f0}
+.sec-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+.sec-title{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin-bottom:24px}
+.sec-body{font-size:15px;line-height:1.8;color:#333}
+.sec-body p{margin-bottom:14px}
+.sec-body ul{margin:12px 0;padding-left:20px}
+.sec-body li{margin-bottom:8px}
+.sec-body strong{font-weight:600;color:#111}
+.img-block{background:#f0f0f0;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;text-align:center;padding:16px;margin:40px 0}
+.img-block.r169{aspect-ratio:16/9}
+.img-block.r43{aspect-ratio:4/3}
+.img-block.r32{aspect-ratio:3/2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px);align-items:start;margin:40px 0}
+.hl-section{background:#f5f5f5;margin:64px calc(-1 * clamp(24px,4vw,64px));padding:64px clamp(24px,4vw,64px)}
+.dtable{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0}
+.dtable th{text-align:left;padding:10px 14px;border-bottom:2px solid #222;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#888;font-weight:600}
+.dtable td{padding:12px 14px;border-bottom:1px solid #eee;line-height:1.5;vertical-align:top}
+.dtable tr:last-child td{border-bottom:none}
+.case-nav{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #e0e0e0;padding:64px 0 80px}
+.case-nav-side{display:block;text-decoration:none;color:#111}
+.case-nav-side.next{text-align:right;margin-left:auto}
+.case-nav-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:10px}
+.case-nav-title{font-size:20px;font-weight:700}
+.footer{border-top:1px solid #e0e0e0;padding:32px 0;font-size:13px;color:#888}
+.footer-inner{display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">Mingwen DU</a>
+    <div class="nav-links">
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:2427983247@qq.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <header class="case-header">
+    <div class="case-role-tag">微信小程序 · 品牌改版 · UI/UX</div>
+    <h1 class="case-title">焕芯换电</h1>
+  </header>
+
+  <div class="overview-bar">
+    <div class="ov-cell"><div class="ov-label">角色</div><div class="ov-value">UX / UI Designer</div></div>
+    <div class="ov-cell"><div class="ov-label">周期</div><div class="ov-value">4 周</div></div>
+    <div class="ov-cell"><div class="ov-label">平台</div><div class="ov-value">微信小程序</div></div>
+    <div class="ov-cell"><div class="ov-label">行业</div><div class="ov-value">共享换电 / 出行</div></div>
+    <div class="ov-cell"><div class="ov-label">现状</div><div class="ov-value">已上线运营</div></div>
+  </div>
+
+  <div class="img-hero">
+    焕芯换电 · Hero 改版对比图占位 · 16:9<br>
+    旧版（左）→ 新版（右）多屏拼合<br>
+    <small style="color:#bbb">媒体放入 project/material/ 替换</small>
+  </div>
+
+  <div class="narrow">
+    <div class="tldr-box">
+      <div class="tldr-label">TL;DR</div>
+      <p class="tldr-text">
+        焕芯换电的小程序界面长期无差异感，用户认不出"这是哪家换电"。4 周内完成品牌识别重塑 + 核心流程改版，把"去哪换电"的首屏问题解决掉，同时建立一套可复用的设计系统。
+      </p>
+    </div>
+  </div>
+
+  <!-- 01 旧版问题 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">01 · 起点</div>
+      <h2 class="sec-title">品牌老化已经开始让用户认不出这是谁的产品</h2>
+      <div class="sec-body">
+        <p>旧版小程序有三个明显问题：</p>
+        <ul>
+          <li><strong>视觉无记忆点</strong>：配色和换电行业通用模板高度相似，用户难以区分焕芯和竞品</li>
+          <li><strong>首屏信息混乱</strong>：地图、余量数字、操作按钮堆在一起，用户第一眼不知道该看哪里</li>
+          <li><strong>品牌资产缺位</strong>：没有统一的图标体系、间距规范，开发和设计各自发展</li>
+        </ul>
+      </div>
+    </div>
+    <div class="img-block r169">
+      旧版界面截图占位 · 三个问题标注 · 16:9
+    </div>
+  </section>
+
+  <!-- 02 竞品 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">02 · 竞品分析</div>
+      <h2 class="sec-title">换电行业的视觉同质化有多严重</h2>
+    </div>
+    <div class="split">
+      <div class="sec-body">
+        <p>拆解了 4 个主要竞品的换电小程序：哈啰、铁塔、ANIO、超级充。</p>
+        <p>发现所有竞品都在用：橙色 / 蓝色 + 地图 + 列表 + 余量数字的组合。</p>
+        <p><strong>差异化机会</strong>：没有竞品在换电结束后做过任何"品牌印象"动作——换完电直接关 App。这是一个被忽视的品牌触点。</p>
+      </div>
+      <div class="img-block r43" style="margin:0">
+        竞品对比矩阵占位 · 4 家竞品视觉对比 · 4:3
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 设计策略 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">03 · 设计策略</div>
+        <h2 class="sec-title">三条策略线</h2>
+        <div class="sec-body">
+          <p><strong>① 建立独特品牌色</strong>：放弃橙色（与哈啰高度重叠），选择「焕绿」作为主色——来自电池满格的视觉隐喻，在换电场景中有记忆锚点。</p>
+          <p><strong>② 首屏极简化</strong>：把首屏从"地图+数字+按钮堆叠"精简为"一个主操作 + 最近换电柜"，去掉所有当前场景无关的信息。</p>
+          <p><strong>③ 品牌触点延伸到换电完成页</strong>：换电成功后，显示品牌动效 + 本次换电数据（换了多少电、节省多少时间），制造记忆钩子。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 设计系统 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">04 · 设计系统</div>
+      <h2 class="sec-title">从零建立设计语言</h2>
+      <div class="sec-body">
+        <p>旧版没有设计系统，每个页面各自为政。4 周内同步建立了：</p>
+      </div>
+    </div>
+    <table class="dtable">
+      <thead><tr><th>模块</th><th>内容</th><th>数量</th></tr></thead>
+      <tbody>
+        <tr><td><strong>颜色 Token</strong></td><td>主色 / 辅助色 / 语义色（成功/警告/错误）/ 背景色</td><td>18 个</td></tr>
+        <tr><td><strong>字体层级</strong></td><td>H1–H4 / Body / Caption / Label</td><td>7 级</td></tr>
+        <tr><td><strong>图标体系</strong></td><td>24×24 线性图标，统一 2px 线宽</td><td>36 个</td></tr>
+        <tr><td><strong>组件库</strong></td><td>按钮 / 卡片 / 地图标注 / 底部导航 / Toast</td><td>22 个</td></tr>
+      </tbody>
+    </table>
+    <div class="img-block r169">
+      设计系统概览占位 · 颜色 + 字体 + 图标 + 组件 · 16:9
+    </div>
+  </section>
+
+  <!-- 05 关键界面 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">05 · 关键界面</div>
+      <h2 class="sec-title">Before / After：3 个核心页面</h2>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">首页 · 改版前</div>
+        <div class="img-block r32" style="margin:0">旧版首页 · 信息堆叠 · 3:2</div>
+      </div>
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">首页 · 改版后</div>
+        <div class="img-block r32" style="margin:0">新版首页 · 极简主操作 · 3:2</div>
+      </div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">换电中 · 改版前</div>
+        <div class="img-block r32" style="margin:0">旧版换电中 · 进度条仅此 · 3:2</div>
+      </div>
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">换电中 · 改版后</div>
+        <div class="img-block r32" style="margin:0">新版换电中 · 品牌动效 + 数据 · 3:2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 取舍 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">06 · 关键取舍</div>
+      <h2 class="sec-title">3 个明确放弃的方向</h2>
+      <div class="sec-body">
+        <p><strong>① 没做会员积分体系</strong>：需求方曾提出加积分，但 4 周交付周期内无法同时做积分系统和品牌改版两件事。明确拆分优先级：品牌识别先。</p>
+        <p><strong>② 没做 AR 扫码定位</strong>：竞品有 AR 扫码找换电柜的功能，技术成本高，当前用户规模不支撑此投入。</p>
+        <p><strong>③ 首页保留了地图而非纯列表</strong>：测试显示用户在陌生区域会先看地图确认位置，纯列表增加了认知负担。地图是刚需，但降级为次要视觉层。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 验证 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">07 · 验证</div>
+      <h2 class="sec-title">用户测试：聚焦"第一眼能做什么"</h2>
+      <div class="sec-body">
+        <p>对改版后的高保真原型进行了 5 人测试，核心任务：</p>
+        <ul>
+          <li>找到距离最近的换电柜（首屏路径测试）</li>
+          <li>完成一次换电操作</li>
+          <li>看完换电完成页后说出品牌印象关键词</li>
+        </ul>
+        <p><strong>结果</strong>：首屏"找最近换电柜"平均操作时间从旧版 8.2s 降至 3.6s；完成页品牌关键词提及"绿色"和"快"各 4/5 人次。</p>
+        <p style="color:#aaa">【待补】换电改版上线后的实际转化数据</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 成果 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">08 · 成果</div>
+        <h2 class="sec-title">4 周交付：设计系统 + 品牌改版 + 核心流程</h2>
+        <div class="sec-body">
+          <p>完整交付物：Figma 设计系统（含 22 个组件）、3 个核心流程改版原型、品牌颜色 + 图标规范文档，已交付开发实现并上线。</p>
+          <p style="color:#aaa">【待补】上线后量化数据</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 影响 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">09 · 影响</div>
+      <h2 class="sec-title">设计系统成为后续开发的标准</h2>
+      <div class="sec-body">
+        <p>本次改版建立的设计系统被产品团队采用为后续迭代的唯一规范——开发不再自己决定颜色和间距。这在 4 人团队规模下是一个明显的协作效率改善。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 复盘 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">10 · 复盘</div>
+      <h2 class="sec-title">如果再来一次</h2>
+      <div class="sec-body">
+        <p><strong>做得对的</strong>：品牌改版和设计系统同步做，而不是先改版再补系统——避免了事后补规范时翻工。</p>
+        <p><strong>可以更好的</strong>：换电完成页的品牌动效没有经过动效工程师的早期对齐，交付后实现与设计稿有差距。动效设计应该更早拉工程师进来。</p>
+        <p><strong>意外发现</strong>：竞品分析发现"换电完成页"是行业盲区，这个判断后来被运营用于拉新活动的入口——改版后在完成页新增了转介绍按钮。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 广度注记 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">11 · 广度</div>
+      <h2 class="sec-title">跨能力交付：研究 · 系统 · 品牌 · 流程</h2>
+      <div class="sec-body">
+        <p>这个项目是"广度"的典型：一个设计师在 4 周内同时覆盖竞品研究、设计系统搭建、品牌视觉重塑、核心流程改版四个维度。没有一项可以缺失——缺少品牌系统，改版的视觉决策就没有根基；缺少流程改版，新的视觉就只是表面工程。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-nav">
+    <a href="nexelio.html" class="case-nav-side">
+      <div class="case-nav-label">← 上一个</div>
+      <div class="case-nav-title">Nexelio</div>
+    </a>
+    <a href="ishipping.html" class="case-nav-side next">
+      <div class="case-nav-label">下一个 →</div>
+      <div class="case-nav-title">iShipping</div>
+    </a>
+  </div>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>Ming · Mingwen DU</span>
+      <span>2427983247@qq.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

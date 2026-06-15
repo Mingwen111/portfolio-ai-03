@@ -1,0 +1,87 @@
+/* ─── DESIGN TOKENS ───────────────────────────────────────────────────────
+   Single source of truth. All values from design_manual.md.
+   No component ever writes a raw color/size/duration — always var(--token).
+   ──────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── COLOR ── */
+  --color-bg-primary:    #ffffff;
+  --color-bg-secondary:  #f5f5f3;
+  --color-bg-highlight:  #ffe8e2;
+
+  --color-text-primary:  #111111;
+  --color-text-secondary:#555555;
+  --color-text-muted:    #999999;
+
+  --color-accent-warm:   #e8573a;
+  --color-accent-warm-2: #f0875f;
+
+  --color-border:        #e5e5e5;
+  --color-border-strong: #cccccc;
+
+  /* ── HERO GRADIENT ── */
+  --gradient-hero: linear-gradient(135deg, #e8573a 0%, #f0875f 60%, #f5a576 100%);
+
+  /* ── TYPOGRAPHY ── */
+  --font-serif: 'Lora', 'Georgia', serif;
+  --font-sans:  'Inter', 'PingFang SC', 'Helvetica Neue', sans-serif;
+
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   24px;
+  --text-xl:   32px;
+  --text-2xl:  48px;
+  --text-3xl:  64px;
+
+  --lh-xs:   16px;
+  --lh-sm:   20px;
+  --lh-base: 26px;
+  --lh-md:   28px;
+  --lh-lg:   32px;
+  --lh-xl:   40px;
+  --lh-2xl:  56px;
+
+  --font-regular:  400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  /* ── SPACING (8px base) ── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   80px;
+  --space-10:  120px;
+
+  /* ── LAYOUT ── */
+  --container-max:      1440px;
+  --container-pad:      clamp(24px, 2.7vw, 48px);
+  --text-column-max:    720px;
+  --nav-height:         56px;
+
+  /* ── RADIUS ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ── SHADOW ── */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+
+  /* ── MOTION ── */
+  --duration-fast:   150ms;
+  --duration-base:   250ms;
+  --duration-slow:   400ms;
+  --ease-out:        cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-in-out:     cubic-bezier(0.4, 0, 0.2, 1);
+}

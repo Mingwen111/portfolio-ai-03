@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ming — UX / Product Designer</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.65;color:#111;background:#fff}
+a{color:#111;text-decoration:none}
+
+/* ─── LAYOUT ─── */
+.container{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+
+/* ─── NAV ─── */
+.nav{border-bottom:1px solid #e0e0e0;position:sticky;top:0;background:#fff;z-index:10}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px);display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.04em;text-decoration:none;color:#111}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:12px;border:1px solid #e0e0e0;padding:5px 14px;border-radius:999px;color:#555;text-decoration:none}
+
+/* ─── HERO BLOCK ─── */
+/* 参考：大圆角矩形，珊瑚渐变；实测高度约 290px CSS */
+.hero-block{
+  border:1px dashed #ccc;
+  border-radius:24px;
+  margin:20px 0 0;
+  padding:72px 40px;
+  text-align:center;
+  background:#f5f5f5;
+}
+.hero-block .hero-quote{font-size:26px;font-style:italic;line-height:1.5;color:#333;max-width:600px;margin:0 auto 28px}
+.hero-block .hero-meta{display:flex;gap:28px;justify-content:center;font-size:13px;color:#888}
+.hero-block .hero-meta span::before{content:"● ";font-size:8px;vertical-align:middle}
+
+/* ─── TICKER ─── */
+/* 参考：细线上下，uppercase letter-spacing 标签滚动行 */
+.ticker{border-top:1px solid #ccc;border-bottom:1px solid #ccc;padding:9px 0;margin:20px 0;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#aaa;white-space:nowrap;overflow:hidden}
+
+/* ─── CASE GRID ─── */
+/* 用户要求：4个并排等宽；参考截图卡片缩略图比例约 3:2 */
+.case-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  padding:8px 0 80px;
+}
+
+.case-card{display:block;text-decoration:none;color:inherit}
+.card-thumb{background:#f0f0f0;border:1px solid #e0e0e0;aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;text-align:center;padding:12px}
+.card-info{padding:12px 0 0}
+.card-tag-row{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#aaa;margin-bottom:5px}
+.card-title{font-size:16px;font-weight:600;margin-bottom:3px}
+.card-desc{font-size:13px;color:#555;line-height:1.5}
+
+/* ─── FOOTER ─── */
+.footer{border-top:1px solid #e0e0e0;padding:32px 0;font-size:13px;color:#888}
+.footer-inner{display:flex;justify-content:space-between;align-items:center}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Mingwen DU</a>
+    <div class="nav-links">
+      <a href="about.html">About</a>
+      <a href="mailto:2427983247@qq.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- HERO：圆角色块，衬线斜体，下方地点·身份；实测高度约 290px -->
+    <div class="hero-block">
+      <p class="hero-quote">善于在复杂与混乱的信息中提炼结构，<br>将模糊需求转化为清晰、可执行的方案。</p>
+      <div class="hero-meta">
+        <span>Shenzhen</span>
+        <span>UX / Product Designer · Available</span>
+      </div>
+    </div>
+
+    <!-- TICKER：细边框，全宽，uppercase scrolling -->
+    <div class="ticker">
+      CASE STUDIES &nbsp;·&nbsp; DESIGN PROCESS &nbsp;·&nbsp; CASE STUDIES &nbsp;·&nbsp; DESIGN PROCESS &nbsp;·&nbsp; CASE STUDIES &nbsp;·&nbsp; DESIGN PROCESS &nbsp;·&nbsp; CASE STUDIES
+    </div>
+
+    <!-- CASE GRID：4 个并排等宽，比例 3:2 -->
+    <div class="case-grid">
+
+      <a href="work/tuling.html" class="case-card">
+        <div class="card-thumb">途灵出行<br>封面占位 · 3:2</div>
+        <div class="card-info">
+          <div class="card-tag-row">锚点 · C端 · 0→1 · iOS</div>
+          <div class="card-title">途灵出行</div>
+          <div class="card-desc">把规划好的行程和实时导航，第一次真正接通</div>
+        </div>
+      </a>
+
+      <a href="work/nexelio.html" class="case-card">
+        <div class="card-thumb">Nexelio<br>封面占位 · 3:2</div>
+        <div class="card-info">
+          <div class="card-tag-row">深度 · B2B SaaS · 0→1</div>
+          <div class="card-title">Nexelio</div>
+          <div class="card-desc">当培训数字化遇到协作断层</div>
+        </div>
+      </a>
+
+      <a href="work/huanxin.html" class="case-card">
+        <div class="card-thumb">焕芯换电<br>封面占位 · 3:2</div>
+        <div class="card-info">
+          <div class="card-tag-row">广度 · 改版 · 品牌重塑</div>
+          <div class="card-title">焕芯换电</div>
+          <div class="card-desc">品牌老化已经让用户认不出这是谁的产品</div>
+        </div>
+      </a>
+
+      <a href="work/ishipping.html" class="case-card">
+        <div class="card-thumb">iShipping<br>封面占位 · 3:2</div>
+        <div class="card-info">
+          <div class="card-tag-row">潜力 · B端 · 营销官网</div>
+          <div class="card-title">iShipping</div>
+          <div class="card-desc">旧版首页在说我是什么，没在说你能省什么</div>
+        </div>
+      </a>
+
+    </div><!-- /.case-grid -->
+  </div><!-- /.container -->
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span>Ming · Mingwen DU</span>
+      <span>2427983247@qq.com · 176-3911-3972</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexelio — Ming</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.7;color:#111;background:#fff}
+a{color:#111;text-decoration:none}
+.nav{border-bottom:1px solid #e0e0e0;position:sticky;top:0;background:#fff;z-index:10}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px);display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.04em}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:12px;border:1px solid #ccc;padding:5px 14px;border-radius:999px;color:#333}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+.case-header{padding:80px 0 40px}
+.case-role-tag{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:16px}
+.case-title{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+.overview-bar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;margin:32px 0 64px}
+.ov-cell{padding:18px 16px}
+.ov-cell:not(:last-child){border-right:1px solid #e0e0e0}
+.ov-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#aaa;margin-bottom:6px}
+.ov-value{font-size:13px;font-weight:500;line-height:1.4}
+.img-hero{background:#f0f0f0;border:1px solid #e0e0e0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:64px;color:#999;font-size:13px;text-align:center;padding:16px}
+.tldr-box{border-left:3px solid #222;padding:24px 28px;background:#f7f7f7;margin-bottom:80px}
+.tldr-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:10px;font-weight:600}
+.tldr-text{font-size:15px;line-height:1.8;color:#333}
+.section{padding:64px 0}
+.section+.section{border-top:1px solid #f0f0f0}
+.sec-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+.sec-title{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin-bottom:24px}
+.sec-body{font-size:15px;line-height:1.8;color:#333}
+.sec-body p{margin-bottom:14px}
+.sec-body ul{margin:12px 0;padding-left:20px}
+.sec-body li{margin-bottom:8px}
+.sec-body strong{font-weight:600;color:#111}
+.img-block{background:#f0f0f0;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;text-align:center;padding:16px;margin:40px 0}
+.img-block.r169{aspect-ratio:16/9}
+.img-block.r43{aspect-ratio:4/3}
+.img-block.r32{aspect-ratio:3/2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px);align-items:start;margin:40px 0}
+.hl-section{background:#f5f5f5;margin:64px calc(-1 * clamp(24px,4vw,64px));padding:64px clamp(24px,4vw,64px)}
+.dtable{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0}
+.dtable th{text-align:left;padding:10px 14px;border-bottom:2px solid #222;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#888;font-weight:600}
+.dtable td{padding:12px 14px;border-bottom:1px solid #eee;line-height:1.5;vertical-align:top}
+.dtable tr:last-child td{border-bottom:none}
+.case-nav{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #e0e0e0;padding:64px 0 80px}
+.case-nav-side{display:block;text-decoration:none;color:#111}
+.case-nav-side.next{text-align:right;margin-left:auto}
+.case-nav-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:10px}
+.case-nav-title{font-size:20px;font-weight:700}
+.footer{border-top:1px solid #e0e0e0;padding:32px 0;font-size:13px;color:#888}
+.footer-inner{display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">Mingwen DU</a>
+    <div class="nav-links">
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:2427983247@qq.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <header class="case-header">
+    <div class="case-role-tag">B2B SaaS · 企业培训平台 · 0→1</div>
+    <h1 class="case-title">Nexelio</h1>
+  </header>
+
+  <div class="overview-bar">
+    <div class="ov-cell"><div class="ov-label">角色</div><div class="ov-value">UX / Product Design</div></div>
+    <div class="ov-cell"><div class="ov-label">客户</div><div class="ov-value">Nexelio（真实客户）</div></div>
+    <div class="ov-cell"><div class="ov-label">平台</div><div class="ov-value">Web（B2B SaaS）</div></div>
+    <div class="ov-cell"><div class="ov-label">行业</div><div class="ov-value">企业培训 / HRTech</div></div>
+    <div class="ov-cell"><div class="ov-label">现状</div><div class="ov-value">已交付上线</div></div>
+  </div>
+
+  <div class="img-hero">
+    Nexelio · Hero 界面截图占位 · 16:9<br>
+    企业培训平台主界面多屏拼合<br>
+    <small style="color:#bbb">媒体放入 project/material/ 替换</small>
+  </div>
+
+  <div class="narrow">
+    <div class="tldr-box">
+      <div class="tldr-label">TL;DR</div>
+      <p class="tldr-text">
+        中小企业的培训数字化在路上——但培训管理者（HR）和学员之间的协作始终断层：管理者不知道谁学了、学员不知道为什么要学。Nexelio 从 0 到 1 设计了一套把两端真正连通的培训平台，核心是让"培训任务"对 HR 可追踪、对学员有意义。
+      </p>
+    </div>
+  </div>
+
+  <!-- 01 背景 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">01 · 背景</div>
+      <h2 class="sec-title">当培训数字化遇到协作断层</h2>
+      <div class="sec-body">
+        <p>Nexelio 的目标用户是 50–500 人规模的中小企业。他们已经开始把培训搬到线上，但管理者和学员各自用着不同的工具，缺乏共同的"培训视图"：</p>
+        <ul>
+          <li>HR：在 Excel 里追踪完成率，通过微信群催人</li>
+          <li>学员：不知道为什么要完成这门课，截止日期总在群里突然出现</li>
+        </ul>
+        <p>Nexelio 要做的不是再造一个 LMS，而是把两端的断层填上。</p>
+      </div>
+    </div>
+    <div class="img-block r169">
+      背景现状图占位 · HR 工作流 vs 学员体验对比 · 16:9
+    </div>
+  </section>
+
+  <!-- 02 研究 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">02 · 研究</div>
+      <h2 class="sec-title">两类用户，两套痛点</h2>
+      <div class="sec-body">
+        <p>针对 HR 管理者和学员分别展开访谈，共访谈 12 名来自 3 家不同规模企业的用户。</p>
+      </div>
+    </div>
+    <div class="split">
+      <div class="sec-body">
+        <p><strong>HR 管理者侧</strong></p>
+        <ul>
+          <li>每周花 2–3 小时手动汇总完成率</li>
+          <li>不知道谁在卡点、卡在哪里</li>
+          <li>催人的方式只有群发消息</li>
+        </ul>
+      </div>
+      <div class="sec-body">
+        <p><strong>学员侧</strong></p>
+        <ul>
+          <li>收到"完成培训"指令时，不知道为什么</li>
+          <li>内容和工作关联性感知弱</li>
+          <li>截止日期不透明，临时催促多</li>
+        </ul>
+      </div>
+    </div>
+    <div class="img-block r43">
+      用户访谈笔记整理 / 亲和图占位 · 4:3
+    </div>
+  </section>
+
+  <!-- 03 核心发现 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">03 · 核心发现</div>
+        <h2 class="sec-title">根因：双方都在用错误的信息颗粒度工作</h2>
+        <div class="sec-body">
+          <p><strong>HR 管理者</strong>用的是"人"粒度（谁没完成），真正需要的是"任务"粒度（哪个环节卡住了最多人）。</p>
+          <p><strong>学员</strong>收到的是"指令"粒度（去完成），真正需要的是"意义"粒度（这和我的工作目标有什么关系）。</p>
+          <p>解法不是增加功能，而是重新设计两端看到的"培训对象"是什么。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 系统地图 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">04 · 系统设计</div>
+      <h2 class="sec-title">以"培训任务"为中心节点，连通两端</h2>
+      <div class="sec-body">
+        <p>把"培训任务"从一个数据库条目变成两端共同看见的实体：</p>
+        <ul>
+          <li>HR 端看到任务的全局完成进度、卡点人员、时间热力图</li>
+          <li>学员端看到任务的业务背景（"为什么做这个培训"）、自己的进度、同组同学完成状态</li>
+        </ul>
+        <p>两端操作同一个对象，信息不再分岔。</p>
+      </div>
+    </div>
+    <div class="img-block r169">
+      系统地图占位 · HR 端 / 任务中心节点 / 学员端三层结构 · 16:9
+    </div>
+  </section>
+
+  <!-- 05 关键设计 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">05 · 关键设计</div>
+      <h2 class="sec-title">3 个核心界面设计决策</h2>
+    </div>
+    <div class="split">
+      <div class="sec-body">
+        <p><strong>① HR 任务看板：卡点优先</strong></p>
+        <p>默认排序不按"完成率"，而按"卡点人数"——HR 第一眼看到的是"谁最需要帮助"，而不是"谁完成了"。</p>
+      </div>
+      <div class="img-block r43" style="margin:0">
+        HR 任务看板 · 卡点优先排序 · 4:3
+      </div>
+    </div>
+    <div class="split">
+      <div class="img-block r43" style="margin:0">
+        学员任务详情 · 业务背景+同组进度 · 4:3
+      </div>
+      <div class="sec-body">
+        <p><strong>② 学员任务详情：意义前置</strong></p>
+        <p>任务页面头部不是课程列表，而是"培训背景"——用两句话说明这次培训和业务目标的关联，由 HR 在创建任务时填写。</p>
+      </div>
+    </div>
+    <div class="narrow">
+      <div class="sec-body" style="margin-top:32px">
+        <p><strong>③ 截止日期可见性</strong>：从群发消息变为任务内置倒计时，学员随时可看，HR 无需重复提醒。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 复杂度管理 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">06 · 系统复杂度</div>
+      <h2 class="sec-title">权限体系：管理者 / 内容创作者 / 学员三角</h2>
+      <div class="sec-body">
+        <p>平台同时服务三种角色，权限边界的设计是核心复杂度所在：</p>
+      </div>
+    </div>
+    <table class="dtable">
+      <thead><tr><th>角色</th><th>可见范围</th><th>可操作内容</th></tr></thead>
+      <tbody>
+        <tr><td><strong>管理者（HR）</strong></td><td>全公司所有任务 + 进度数据</td><td>创建任务、分配学员、查看卡点、导出报告</td></tr>
+        <tr><td><strong>内容创作者</strong></td><td>自己创建的课程</td><td>创建/编辑课程内容，查看学习完成情况</td></tr>
+        <tr><td><strong>学员</strong></td><td>分配给自己的任务</td><td>完成课程、查看自己进度</td></tr>
+      </tbody>
+    </table>
+    <div class="narrow">
+      <div class="sec-body" style="margin-top:24px">
+        <p>权限体系的关键决策：管理者对内容创作者的课程有"可见不可编辑"权——避免 HR 意外修改专业内容，同时保留整体调度权。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 取舍 -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">07 · 关键取舍</div>
+        <h2 class="sec-title">我们没做的，和为什么没做</h2>
+        <div class="sec-body">
+          <p><strong>① 社交功能（排行榜/积分）</strong>：访谈发现目标用户对游戏化机制持保留态度，认为"工作培训不该像游戏"。排除。</p>
+          <p><strong>② 自动催课机器人</strong>：自动催促会破坏 HR 与学员的信任关系——HR 不知道机器人发了什么，学员觉得"被机器管"。保留手动催课，增加模板快捷操作。</p>
+          <p><strong>③ AI 推荐课程路径</strong>：MVP 阶段不做，原因是数据量不足、推荐依据不透明会降低管理者信任度。列入 v2 规划。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 08 界面 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">08 · 关键界面</div>
+      <h2 class="sec-title">核心界面展示</h2>
+    </div>
+    <div class="img-block r169">
+      Nexelio · 多屏并排占位 · HR 看板 + 任务详情 + 学员端 + 课程编辑器 · 16:9
+    </div>
+  </section>
+
+  <!-- 09 验证 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">09 · 验证</div>
+      <h2 class="sec-title">内部测试 + 客户验收</h2>
+      <div class="sec-body">
+        <p>与客户 HR 负责人进行了 3 次原型走查，重点验证任务看板的信息优先级设计。</p>
+        <ul>
+          <li>"卡点优先"排序：HR 负责人表示"这比完成率更有用"，确认优先级设计方向</li>
+          <li>"培训背景"字段：2/3 的 HR 在第一次填写时不确定写什么，触发了引导文案的优化</li>
+        </ul>
+        <p style="color:#aaa">【待补】走查记录 + 上线后客户反馈数据</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 成果 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">10 · 成果</div>
+      <h2 class="sec-title">从 0 到可交付的完整系统</h2>
+      <div class="sec-body">
+        <p>设计交付物覆盖管理者端和学员端完整流程，包含权限体系、状态机设计、响应式规范，已交付开发并上线。</p>
+        <p style="color:#aaa">【待补】上线后量化数据</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 影响 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">11 · 影响</div>
+      <h2 class="sec-title">对客户产品方向的影响</h2>
+      <div class="sec-body">
+        <p>"培训任务"作为核心实体的设计框架被客户采纳为产品数据模型的基础，影响了后续功能的扩展方向——凡是新增功能，都要能挂载到这个任务节点上。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 复盘 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">12 · 复盘</div>
+      <h2 class="sec-title">如果再来一次</h2>
+      <div class="sec-body">
+        <p><strong>做得对的</strong>：把"任务"从数据条目升格为两端共见的实体，是解决协作断层问题的正确切入点。权限体系的三角设计也经受住了客户验收。</p>
+        <p><strong>可以更好的</strong>："培训背景"字段的填写引导在第一版不够清晰，导致 HR 填写质量参差不齐，影响了学员端的体验一致性。引导文案应该更早验证。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-nav">
+    <a href="tuling.html" class="case-nav-side">
+      <div class="case-nav-label">← 上一个</div>
+      <div class="case-nav-title">途灵出行</div>
+    </a>
+    <a href="huanxin.html" class="case-nav-side next">
+      <div class="case-nav-label">下一个 →</div>
+      <div class="case-nav-title">焕芯换电</div>
+    </a>
+  </div>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>Ming · Mingwen DU</span>
+      <span>2427983247@qq.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

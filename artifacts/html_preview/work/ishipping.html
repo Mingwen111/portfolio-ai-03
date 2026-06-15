@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iShipping — Ming</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.7;color:#111;background:#fff}
+a{color:#111;text-decoration:none}
+.nav{border-bottom:1px solid #e0e0e0;position:sticky;top:0;background:#fff;z-index:10}
+.nav-inner{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px);display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.04em}
+.nav-links{display:flex;gap:8px}
+.nav-links a{font-size:12px;border:1px solid #ccc;padding:5px 14px;border-radius:999px;color:#333}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+.narrow{max-width:720px;margin-left:auto;margin-right:auto}
+.case-header{padding:80px 0 40px}
+.case-role-tag{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:16px}
+.case-title{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.1;letter-spacing:-0.02em}
+.overview-bar{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;margin:32px 0 64px}
+.ov-cell{padding:18px 16px}
+.ov-cell:not(:last-child){border-right:1px solid #e0e0e0}
+.ov-label{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#aaa;margin-bottom:6px}
+.ov-value{font-size:13px;font-weight:500;line-height:1.4}
+.img-hero{background:#f0f0f0;border:1px solid #e0e0e0;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;margin-bottom:64px;color:#999;font-size:13px;text-align:center;padding:16px}
+.tldr-box{border-left:3px solid #222;padding:24px 28px;background:#f7f7f7;margin-bottom:80px}
+.tldr-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:10px;font-weight:600}
+.tldr-text{font-size:15px;line-height:1.8;color:#333}
+.section{padding:64px 0}
+.section+.section{border-top:1px solid #f0f0f0}
+.sec-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:12px}
+.sec-title{font-size:clamp(22px,3vw,32px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin-bottom:24px}
+.sec-body{font-size:15px;line-height:1.8;color:#333}
+.sec-body p{margin-bottom:14px}
+.sec-body ul{margin:12px 0;padding-left:20px}
+.sec-body li{margin-bottom:8px}
+.sec-body strong{font-weight:600;color:#111}
+.img-block{background:#f0f0f0;border:1px solid #e0e0e0;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;text-align:center;padding:16px;margin:40px 0}
+.img-block.r169{aspect-ratio:16/9}
+.img-block.r43{aspect-ratio:4/3}
+.img-block.r32{aspect-ratio:3/2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,4vw,56px);align-items:start;margin:40px 0}
+.hl-section{background:#f5f5f5;margin:64px calc(-1 * clamp(24px,4vw,64px));padding:64px clamp(24px,4vw,64px)}
+.dtable{width:100%;border-collapse:collapse;font-size:14px;margin:24px 0}
+.dtable th{text-align:left;padding:10px 14px;border-bottom:2px solid #222;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;color:#888;font-weight:600}
+.dtable td{padding:12px 14px;border-bottom:1px solid #eee;line-height:1.5;vertical-align:top}
+.dtable tr:last-child td{border-bottom:none}
+/* 用户证言卡 */
+.quote-block{border:1px solid #e0e0e0;padding:24px 28px;margin:24px 0;border-radius:4px}
+.quote-text{font-size:15px;line-height:1.75;font-style:italic;margin-bottom:12px}
+.quote-attr{font-size:12px;color:#888}
+.case-nav{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #e0e0e0;padding:64px 0 80px}
+.case-nav-side{display:block;text-decoration:none;color:#111}
+.case-nav-side.next{text-align:right;margin-left:auto}
+.case-nav-label{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#aaa;margin-bottom:10px}
+.case-nav-title{font-size:20px;font-weight:700}
+.footer{border-top:1px solid #e0e0e0;padding:32px 0;font-size:13px;color:#888}
+.footer-inner{display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">Mingwen DU</a>
+    <div class="nav-links">
+      <a href="../index.html">Work</a>
+      <a href="../about.html">About</a>
+      <a href="mailto:2427983247@qq.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <header class="case-header">
+    <div class="case-role-tag">B端 · 营销官网 · 跨境电商</div>
+    <h1 class="case-title">iShipping</h1>
+  </header>
+
+  <div class="overview-bar">
+    <div class="ov-cell"><div class="ov-label">角色</div><div class="ov-value">UX Designer</div></div>
+    <div class="ov-cell"><div class="ov-label">客户</div><div class="ov-value">iShipping（澳洲）</div></div>
+    <div class="ov-cell"><div class="ov-label">平台</div><div class="ov-value">营销官网</div></div>
+    <div class="ov-cell"><div class="ov-label">行业</div><div class="ov-value">跨境电商 / 物流</div></div>
+    <div class="ov-cell"><div class="ov-label">现状</div><div class="ov-value">原型已交付</div></div>
+  </div>
+
+  <div class="img-hero">
+    iShipping · Hero 官网设计稿占位 · 16:9<br>
+    旧版首屏（左）→ 新版首屏（右）对比<br>
+    <small style="color:#bbb">媒体放入 project/material/ 替换</small>
+  </div>
+
+  <div class="narrow">
+    <div class="tldr-box">
+      <div class="tldr-label">TL;DR</div>
+      <p class="tldr-text">
+        iShipping 是澳洲本地跨境电商配送平台，面向中小卖家。旧版官网首页在说"我们是谁、我们能做什么"，没有在说"你能省多少、怎么省"。重新设计首页，把转化障碍逐一拆解，把每个区块的存在理由变成一个具体的用户利益。
+      </p>
+    </div>
+  </div>
+
+  <!-- 01 旧版问题 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">01 · 起点</div>
+      <h2 class="sec-title">旧版首页有内容，但没有留住用户的理由</h2>
+      <div class="sec-body">
+        <p>旧版首屏 Hero 文案：<em>"Australia's Trusted Shipping Platform"</em>——信任宣言，没有利益承诺。</p>
+        <p>首页的三个核心问题：</p>
+        <ul>
+          <li><strong>利益缺位</strong>：说"信任"和"专业"，没有说"你能省多少、快多少"</li>
+          <li><strong>流程不可见</strong>：访客不知道"用 iShipping 发货"具体是怎么一回事</li>
+          <li><strong>"免费"被埋没</strong>：iShipping 的入门免费政策在旧版放在页面底部，是最强转化钩子，却被当成脚注</li>
+        </ul>
+      </div>
+    </div>
+    <div class="img-block r169">
+      旧版首页截图占位 · 三个问题标注 · 16:9
+    </div>
+  </section>
+
+  <!-- 02 竞品分析 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">02 · 竞品分析</div>
+      <h2 class="sec-title">竞品在用什么转化策略</h2>
+    </div>
+    <div class="split">
+      <div class="sec-body">
+        <p>重点拆解了 Zappy 和 Starshipit 两个澳洲同类平台：</p>
+        <ul>
+          <li><strong>Zappy</strong>：Hero 区直接放"省多少钱"的具体数字，首屏强钩子</li>
+          <li><strong>Starshipit</strong>：有"免费试用 30 天"的强行动召唤（CTA），利益承诺优先于功能介绍</li>
+        </ul>
+        <p>两者共同点：首屏讲利益，功能介绍放第二屏。</p>
+      </div>
+      <div class="img-block r43" style="margin:0">
+        竞品首屏对比 · Zappy + Starshipit · 4:3
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 五条策略 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">03 · 设计策略</div>
+        <h2 class="sec-title">5 条转化策略，对应 5 个障碍</h2>
+        <div class="sec-body">
+          <p><strong>障碍 1 · 不知道能省多少 → 策略：Hero 文案换利益承诺</strong><br>
+          把"Australia's Trusted Shipping Platform"换成"Save up to 30% per parcel. Free to start."</p>
+          <p><strong>障碍 2 · 不知道怎么用 → 策略：How It Works 4 步流程可视化</strong><br>
+          "连接店铺 → 比价下单 → 贴标发货 → 追踪物流"，每步一图一句话。</p>
+          <p><strong>障碍 3 · 不知道为什么选你 → 策略：Why Choose 3 个差异点卡片</strong><br>
+          实时比价 · 本地客服 · 无月费，各一张卡，各一个数字。</p>
+          <p><strong>障碍 4 · 没有信任背书 → 策略：合作伙伴 + 用户评价前置</strong><br>
+          把 logo wall 和真实用户证言从底部移到 Why Choose 下方，紧接利益承诺。</p>
+          <p><strong>障碍 5 · 免费政策不显眼 → 策略："免费"在 Hero 和 CTA 双重曝光</strong><br>
+          Hero 副标题和按钮文案同时出现"Free to start"，消除试用门槛感知。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 Hero 文案 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">04 · Hero 文案切换</div>
+      <h2 class="sec-title">从"信任宣言"到"利益承诺"</h2>
+    </div>
+    <div class="split">
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">改版前</div>
+        <div class="img-block r32" style="margin:0">
+          旧版 Hero 占位<br>
+          "Australia's Trusted Shipping Platform"<br>
+          · 3:2
+        </div>
+      </div>
+      <div>
+        <div class="sec-label" style="margin-bottom:8px">改版后</div>
+        <div class="img-block r32" style="margin:0">
+          新版 Hero 占位<br>
+          "Save up to 30% per parcel. Free to start."<br>
+          · 3:2
+        </div>
+      </div>
+    </div>
+    <div class="narrow">
+      <div class="sec-body">
+        <p>文案切换的依据：30% 来自 iShipping 内部数据（用户平均节省费率），不是估算。"Free to start"直接对应免费入门政策。两个数据点在 Hero 区完成，不让用户翻页找。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 How it Works -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">05 · How it Works</div>
+      <h2 class="sec-title">发货流程 4 步可视化</h2>
+      <div class="sec-body">
+        <p>旧版没有流程说明。新版用 4 步图文消除"不知道怎么用"的障碍：</p>
+      </div>
+    </div>
+    <div class="img-block r169">
+      How it Works · 4 步流程图占位 · 连接店铺→比价下单→贴标发货→追踪物流 · 16:9
+    </div>
+    <div class="narrow">
+      <div class="sec-body">
+        <p>每步：一个图标 + 一行标题 + 一句说明。没有多余的功能介绍，只说"这步做什么"。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Why Choose -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">06 · Why Choose</div>
+      <h2 class="sec-title">3 个差异点，每个都有数字</h2>
+    </div>
+    <div class="img-block r169">
+      Why Choose · 3 卡片占位 · 实时比价 + 本地客服 + 无月费 · 16:9
+    </div>
+    <div class="narrow">
+      <div class="sec-body">
+        <p>卡片结构：数字（如"2999+ sellers"）→ 标题（如"实时比价"）→ 一句说明。拒绝泛泛而谈，每张卡要有一个可验证的具体承诺。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 社会证明 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">07 · 社会证明</div>
+      <h2 class="sec-title">真实评价 + 合作伙伴，从底部移到中部</h2>
+    </div>
+    <div class="split">
+      <div class="quote-block">
+        <p class="quote-text">"Saved me 30% per parcel compared to what I was paying before. Wish I found this sooner."</p>
+        <p class="quote-attr">— Mike T. · eBay 卖家</p>
+      </div>
+      <div class="quote-block">
+        <p class="quote-text">"Cut my shipping admin from 2 hours to 30 minutes a week."</p>
+        <p class="quote-attr">— Sarah R. · Shopify 卖家</p>
+      </div>
+    </div>
+    <div class="img-block r32">
+      合作伙伴 Logo Wall 占位 · Australia Post + Sendle + CouriersPlease · 3:2
+    </div>
+    <div class="narrow">
+      <div class="sec-body">
+        <p>两条评价来自原型线框稿中的真实文案，数据（30% / 2小时→30分钟）已在旧版内容中存在，新版仅做了位置前置和视觉强化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 数据收尾 highlight -->
+  <div class="hl-section">
+    <div class="wrap">
+      <div class="narrow">
+        <div class="sec-label">08 · 数据收尾</div>
+        <h2 class="sec-title">用数字为信任背书兜底</h2>
+        <div class="sec-body">
+          <p>页面底部用 3 个平台数据强化最终决策：</p>
+          <ul>
+            <li><strong>2999+ active sellers</strong>：规模感，降低"我是第一个吃螃蟹"的心理门槛</li>
+            <li><strong>1 hr response time</strong>：客服响应承诺，消除售后顾虑</li>
+            <li><strong>40,000 satchels delivered</strong>：交付量，可信度背书</li>
+          </ul>
+          <p>三个数字来自 iShipping 官方提供的已有数据，不是估算。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 09 视觉规范 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">09 · 视觉规范</div>
+      <h2 class="sec-title">色彩与排版：不改品牌，强化转化感</h2>
+      <div class="sec-body">
+        <p>延续 iShipping 品牌色（海军蓝 + 白），调整了两个视觉决策：</p>
+        <ul>
+          <li><strong>CTA 按钮改为高对比橙色</strong>：与主色形成对比，第一眼可捕获</li>
+          <li><strong>字号层级拉大</strong>：Hero 主文案从 28px 升到 48px，保证移动端首屏可读</li>
+        </ul>
+      </div>
+    </div>
+    <div class="img-block r43">
+      视觉规范占位 · 颜色 Token + 字号层级 · 4:3
+    </div>
+  </section>
+
+  <!-- 10 复盘 -->
+  <section class="section">
+    <div class="narrow">
+      <div class="sec-label">10 · 复盘</div>
+      <h2 class="sec-title">如果再来一次</h2>
+      <div class="sec-body">
+        <p><strong>做得对的</strong>：把"5 个转化障碍 → 5 条策略"的框架在设计开始前就与客户对齐，让每个设计决策有可解释的理由，评审效率高。</p>
+        <p><strong>可以更好的</strong>：Hero 文案的"30%"数字依赖客户提供的内部数据，未能在真实用户中验证感知效果。如果有条件，会在交付前做 A/B 测试验证文案版本。</p>
+        <p style="color:#aaa">【待补】改版上线后的转化率、跳出率等量化数据</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="case-nav">
+    <a href="huanxin.html" class="case-nav-side">
+      <div class="case-nav-label">← 上一个</div>
+      <div class="case-nav-title">焕芯换电</div>
+    </a>
+    <a href="../index.html" class="case-nav-side next">
+      <div class="case-nav-label">下一个 →</div>
+      <div class="case-nav-title">所有案例 →</div>
+    </a>
+  </div>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <span>Ming · Mingwen DU</span>
+      <span>2427983247@qq.com</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

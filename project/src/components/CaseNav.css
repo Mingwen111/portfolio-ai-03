@@ -1,0 +1,39 @@
+.case-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-8) 0 var(--space-9);
+  margin-top: var(--space-8);
+}
+
+.case-nav-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: var(--color-text-primary);
+  transition: opacity var(--duration-fast);
+  max-width: 40%;
+}
+
+.case-nav-side:hover {
+  opacity: 0.6;
+}
+
+.case-nav-side.next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.case-nav-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.case-nav-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+}

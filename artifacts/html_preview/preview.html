@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview Index — Ming Portfolio</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.65;color:#111;background:#fff}
+a{color:#111}
+.container{max-width:1440px;margin:0 auto;padding:0 clamp(24px,2.7vw,48px)}
+.nav{border-bottom:1px solid #ccc}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:56px}
+.nav-logo{font-size:14px;font-weight:600;letter-spacing:0.05em;text-decoration:none;color:#111}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:14px;text-decoration:none;color:#555}
+.page-header{padding:48px 0 32px;border-bottom:1px solid #ccc}
+.page-header h1{font-size:28px;font-weight:600;margin-bottom:8px}
+.page-header p{font-size:14px;color:#666}
+.list-section{padding:40px 0}
+.list-section h2{font-size:14px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#999;margin-bottom:24px}
+.preview-list{list-style:none}
+.preview-list li{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid #e0e0e0;gap:24px}
+.preview-list li:last-child{border-bottom:none}
+.page-link{text-decoration:none;color:#111;font-size:16px;font-weight:600}
+.page-link:hover{text-decoration:underline}
+.page-meta{display:flex;gap:16px;align-items:center;flex-shrink:0}
+.page-tag{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;border:1px solid #ccc;padding:3px 8px;color:#555}
+.page-path{font-size:13px;color:#999;font-family:monospace}
+.footer{padding:40px 0;border-top:1px solid #ccc;margin-top:40px;font-size:14px;color:#666;text-align:center}
+.checklist{margin-top:40px;padding:32px;border:1px solid #ccc;background:#f5f5f5}
+.checklist h3{font-size:16px;font-weight:600;margin-bottom:16px}
+.checklist ul{list-style:none;padding:0}
+.checklist li{padding:6px 0;font-size:14px;color:#333;border-bottom:1px solid #e0e0e0}
+.checklist li::before{content:"☐ ";color:#999}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">Ming · Preview Index</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header">
+      <h1>HTML Preview 总览</h1>
+      <p>审阅点 4 · 低保真结构预览 · 共 7 个页面 · 仅供结构和内容审阅，正式视觉见 project/ 阶段</p>
+    </div>
+
+    <div class="list-section">
+      <h2>主要页面</h2>
+      <ul class="preview-list">
+        <li>
+          <a href="index.html" class="page-link">首页 · Home</a>
+          <div class="page-meta">
+            <span class="page-tag">入口页</span>
+            <span class="page-path">index.html</span>
+          </div>
+        </li>
+        <li>
+          <a href="about.html" class="page-link">About · 关于</a>
+          <div class="page-meta">
+            <span class="page-tag">人物页</span>
+            <span class="page-path">about.html</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="list-section" style="border-top:1px solid #e0e0e0;padding-top:40px">
+      <h2>案例详情页 · 排列顺序：锚点 → 深度 → 广度 → 潜力</h2>
+      <ul class="preview-list">
+        <li>
+          <a href="work/tuling.html" class="page-link">途灵出行</a>
+          <div class="page-meta">
+            <span class="page-tag">锚点 P1</span>
+            <span class="page-tag">C端 · 0→1 · iOS</span>
+            <span class="page-path">work/tuling.html</span>
+          </div>
+        </li>
+        <li>
+          <a href="work/nexelio.html" class="page-link">Nexelio 企业培训平台</a>
+          <div class="page-meta">
+            <span class="page-tag">深度 P2</span>
+            <span class="page-tag">B2B SaaS · 0→1</span>
+            <span class="page-path">work/nexelio.html</span>
+          </div>
+        </li>
+        <li>
+          <a href="work/huanxin.html" class="page-link">焕芯换电</a>
+          <div class="page-meta">
+            <span class="page-tag">广度 P3</span>
+            <span class="page-tag">改版 · 品牌 · 小程序</span>
+            <span class="page-path">work/huanxin.html</span>
+          </div>
+        </li>
+        <li>
+          <a href="work/ishipping.html" class="page-link">iShipping 官网首页改版</a>
+          <div class="page-meta">
+            <span class="page-tag">潜力 P4</span>
+            <span class="page-tag">B端 · 营销官网</span>
+            <span class="page-path">work/ishipping.html</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="checklist">
+      <h3>审阅点 4 · 验收清单（用户对照检查）</h3>
+      <ul>
+        <li><strong>信息架构</strong>：导航和页面层级是否合理（Work · About · Contact 三级导航）</li>
+        <li><strong>内容完整性</strong>：每个 case 的各 section 是否齐全，待补标注是否在位</li>
+        <li><strong>页面节奏</strong>：各 case 页的 anchor/standard/light 块权重是否有起伏</li>
+        <li><strong>跨案例差异</strong>：4 个 case 的开场和结构是否有明显差异（不雷同）</li>
+        <li><strong>案例排序</strong>：途灵→Nexelio→焕芯→iShipping 的顺序是否合理</li>
+        <li><strong>首页权重</strong>：途灵全宽独占，其余三个等权重，是否符合预期</li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    低保真预览 · 颜色/字体/装饰均为占位 · 正式视觉在 project/ 阶段实现
+  </div>
+</footer>
+
+</body>
+</html>
