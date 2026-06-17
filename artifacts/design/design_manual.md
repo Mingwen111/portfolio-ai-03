@@ -222,11 +222,11 @@ hover：轻微上移（transform: translateY(-4px)），shadow 加深
 参考 case1.png / case02.png（Studio Store Redesign）/ case03.png（Ask About）实测提取：
 
 ```
-① 页面标题区 ── 全容器宽，LEFT 对齐
-   - 小型 role tag：上方，--text-xs, uppercase, letter-spacing 0.1em, --color-text-muted
-   - 大标题：LEFT 对齐，font-size: clamp(40px, 5vw, 72px)，--font-bold，letter-spacing -0.02em
-   - Hook（一句话钩子）：紧接标题，font-family: serif, italic，--text-md，--color-text-secondary
-   - 对齐依据：case02、case03 标题均左起，不套窄列，自然锚定页面
+① 页面标题区 ── 窄列居中（CENTER）
+   - 大标题：CENTER 对齐，font-family: serif, italic（杂志感），font-size: clamp(40px, 5vw, 72px)
+   - 副标题/定位句：紧接标题下方，CENTER，--text-md，--color-text-secondary
+   - 小型 role tag：标题区下方，CENTER 横排，--text-xs, --color-text-muted
+   - 对齐依据：case03（Ask About）标题、副标题、元信息全部水平居中，作品集杂志风格
 
 ② 概览栏 ── 全容器宽，紧接标题区
    - 5 列等宽，border-top + border-bottom 1px solid --color-border；列间 border-right 1px
@@ -239,34 +239,39 @@ hover：轻微上移（transform: translateY(-4px)），shadow 加深
    - border-radius: --radius-md；object-fit: cover
    - 紧接概览栏，无额外 margin-top
 
-④ TL;DR 摘要块 ── 窄列（720px 居中），LEFT 对齐
-   - border-left: 3px solid --color-text-primary
-   - background: --color-bg-secondary；border-radius: 0 --radius-md --radius-md 0
-   - padding: --space-4 --space-5
-   - "TL;DR" label（--text-xs uppercase --color-text-muted）+ 正文（--text-sm，1.75 行高，--color-text-secondary）
+④ TL;DR 摘要块 ── 窄列（720px 居中），CENTER 对齐
+   - 无左边框、无背景色（保持杂志感的纯净），靠居中和字号区分
+   - "TL;DR" label（--text-xs uppercase --color-text-muted，居中）
+   - 正文：CENTER，--text-md，1.75 行高，--color-text-secondary
    - margin: --space-7 0（上下 48px 留白，与正文区明确分隔）
 
-⑤ 正文段落区 ── 【核心布局规则，三层对齐体系】
+⑤ 正文段落区 ── 【核心布局规则，三层对齐体系 ★ 全居中】
    ┌─────────────────────────────────────────────────────────┐
    │  层级        │  宽度            │  水平对齐  │  参考来源   │
    ├─────────────────────────────────────────────────────────┤
    │  章节标题    │  窄列内（720px） │  CENTER    │  case03    │
-   │  正文文字    │  窄列（720px）   │  LEFT      │  全三张    │
-   │  引用块/列表 │  窄列（720px）   │  LEFT      │  全三张    │
+   │  正文段落    │  窄列（680px）   │  CENTER    │  case03    │
+   │  引用 / 说明 │  窄列（680px）   │  CENTER    │  case03    │
    │  图片/截图   │  全容器宽        │  CENTER    │  全三张    │
-   │  表格/网格   │  全容器宽        │  LEFT      │  case02    │
-   │  高亮区块    │  全宽背景，窄列内容│ 内容LEFT  │  case02    │
+   │  表格        │  全容器宽        │  LEFT(单元格)│ case02   │
+   │  卡片网格    │  全容器宽        │  卡片内 LEFT│ case03    │
+   │  高亮区块    │  全宽背景，窄列内容│ 内容 CENTER│ case03    │
    └─────────────────────────────────────────────────────────┘
 
+   核心原则：所有「散文性」内容（标题、段落、引用、说明、TL;DR）一律
+   CENTER 对齐 —— 这是 case03 的杂志式排版语言。只有「结构化数据」
+   （表格单元格、卡片正文、带编号的流程步骤）保持 LEFT，因为居中会破坏可读性。
+
    节奏模式（按出现频率）：
-   A. [CENTER 章节标题] + [窄列 LEFT 正文] + [全宽截图]      ← 最常见，case03 主要节奏
-   B. [CENTER 章节标题] + [左文字 50% ←→ 右截图 50%]        ← 50/50 分栏，不套窄列
-   C. [高亮区块]：全宽 --color-bg-highlight 背景，内部 CENTER 章节标题 + 窄列正文
-   D. [Before/After]：两列等宽并排（--container-max 宽），小标签区分新旧版
+   A. [CENTER 章节标题] + [窄列 CENTER 正文] + [全宽居中截图]   ← 最常见，case03 主节奏
+   B. [CENTER 章节标题] + [窄列 CENTER 正文] + [3 列卡片网格]   ← Entity Button 式
+   C. [高亮区块]：全宽背景，内部 CENTER 章节标题 + 窄列 CENTER 正文
+   D. [Before/After]：两列等宽并排，小标签区分新旧版
 
 ⑥ Impact / 结论区
-   - 大数字指标：flex 横排，每组 stat-value（--text-2xl bold） + stat-desc（--text-sm muted）
-   - 居中于窄列或全宽均可，取决于数量（≤3 个用窄列，>3 用全宽）
+   - 大数字指标：flex 横排居中（justify-content: center），每组 stat-value（--text-2xl bold） + stat-desc（--text-sm muted），整组 text-align center
+   - 用户证言卡片：网格排列，卡片内文字 LEFT
+   - 结尾绿色高亮框：全宽，CENTER 文字，作为情绪收束（case03 底部绿块）
    - 参考 case03 "How it scales" 与 "Impact & conclusion"
 
 ⑦ 下一个项目导航块
@@ -279,19 +284,20 @@ hover：轻微上移（transform: translateY(-4px)），shadow 加深
 
 ```
 对齐：CENTER（text-align: center）── 核心编辑节奏，参考 case03
-位置：窄列（max-width: 720px）内部居中，而非全页居中
+位置：窄列（max-width: 720px）内部居中
 字号：clamp(24px, 2.8vw, 40px)，--font-bold，letter-spacing: -0.01em
 行高：1.2
 颜色：--color-text-primary
-上方间距：当紧接 TL;DR 或上一节末尾内容时，section padding-top 约 64px
-下方间距：--space-5（24px）后接正文
+上方间距：section padding-top 约 64px（紧接 TL;DR 或上一节末尾）
+下方间距：--space-6（32px）后接正文
 
 格式：无固定序号前缀，直接写标题（「Background」「调研发现」「架构决策」等）
-      ── case02 / case03 均无「01 —」前缀；如使用前缀，序号与标题同行，同样居中
+      如使用「01 — 标题」序号前缀，序号与标题同行，同样居中
 
-对比：
-  case02 标题：LEFT 对齐，偏文档感（≈ 技术文档风格）
-  case03 标题：CENTER 对齐，偏编辑感（≈ 杂志/作品集风格）→ 本站采用此风格
+正文紧随其下，同样 CENTER 对齐，宽度收窄到 ~680px 以保证居中文本的阅读舒适度。
+
+本站统一采用 case03（Ask About）的杂志式全居中排版：标题、副标题、
+章节标题、正文段落全部水平居中，仅结构化数据（表格/卡片/编号步骤）左对齐。
 ```
 
 ### 7.7 高亮标注区块（case 中的痛点 / 结论 / 关键问题）
@@ -343,15 +349,15 @@ Before/After 对比：
   - 全宽（图片 / 表格）vs 窄列（文字）
   - 留白（section 间距 64px）vs 密集（列表 / 表格内部）
 
-典型一屏节奏（case03 风格）：
+典型一屏节奏（case03 风格 · 全居中）：
   ┌─ border-top 1px 分割线 ─────────────────────────────────┐
   │  64px 上间距                                             │
-  │         「章节标题（居中，40px bold）」                   │
+  │            「章节标题（居中，40px bold）」                │
+  │  32px 间距                                               │
+  │        居中正文段落（680px，16px，1.8行高）              │
+  │            居中引用 / 说明文字                            │
   │  24px 间距                                               │
-  │  左对齐正文段落（720px，16px，1.8行高）                   │
-  │  左对齐引用块 / 列表                                     │
-  │  24px 间距                                               │
-  │  ████████████████ 全宽截图 ████████████████              │
+  │  ████████████ 全宽居中截图 ████████████                  │
   │  64px 下间距                                             │
   └──────────────────────────────────────────────────────────┘
 
@@ -359,6 +365,48 @@ Before/After 对比：
   - 每连续出现 2 个「文字+截图」节之后，应有 1 个「高亮区块」或「分栏布局」打破节奏
   - 结尾前用「数据指标大字排」作为视觉高潮（Impact 区）
   - 最后以「下一个项目」导航块收尾，不再有额外视觉元素
+```
+
+### 7.10 章节分隔：水印序号（★ 新增 · 解决 section 区分不明显）
+
+```
+每个章节开头用一个大号衬线斜体数字作为「水印分隔符」，强化 section 之间的视觉断点：
+  - 字号：clamp(44px, 6vw, 80px)，font-serif italic bold
+  - 颜色：--color-border（极浅灰），高亮区块内用 rgba(0,0,0,0.07)
+  - 位置：居中，紧贴标题上方（负 margin 让标题略压在数字下沿）
+  - 标题：在数字下方居中，clamp(24px, 2.8vw, 38px) bold
+
+section 间距：clamp(64px, 8vw, 112px) 上间距取代原来的 1px 细线分割。
+留白本身 + 水印数字 = 比细线更强的分隔，避免「section 糊在一起」。
+```
+
+### 7.11 数据可视化组件（★ 新增 · 信息图表化）
+
+```
+原则：能用图表表达的信息不要埋进段落。以下信息一律可视化：
+
+① 统计数字 → Stat Cards
+   - 大数字 clamp(36-56px) bold，accent-warm 色，下方 14px 说明
+   - 卡片 bg-secondary，radius-lg，横向居中排列
+   - 用于：百分比、市场规模、量化成果（如 85%/50%/45%、62%/25%/¥1800亿）
+
+② 能力对比 → Capability Matrix（带色彩的 ✓/✗ 矩阵）
+   - ✓ 绿色 #1F9D55 bold，✗ 浅灰 --color-border-strong
+   - 标记列居中，隔行浅底
+   - 用于：竞品能力对照（途灵 5 产品 × 5 能力）
+
+③ 颜色方案 → Color Swatches
+   - 实际色块 140px 高 + hex + 标签 + 说明，两列并排
+   - 用于：品牌色改版前后对比（焕芯 #FFA846 → #2074FF）
+
+④ 前后对比 → Comparison Table（首列加粗为行头，其余列居中）
+   - 用于：旧/新方案逐维度对比
+
+⑤ 流程步骤 → Steps Grid（带序号圆点 / 大号序号）
+   - 用于：操作流程、How it Works
+
+⑥ 决策/诊断 → Cards Grid（标题 + 标签 + 描述 + 针对的顾虑）
+   - 用于：多路并行的设计决策、问题诊断（焕芯 3 路诊断、iShipping Why Choose）
 ```
 
 ---

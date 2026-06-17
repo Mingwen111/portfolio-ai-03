@@ -5,8 +5,12 @@ import './CasePage.css'
 
 /* ─── Narrow text components (stay in 720px column) ─────────── */
 
-function SectionBody({ body }) {
+function SectionBody({ body, statement }) {
   if (!body) return null
+  // Single-statement highlight (e.g. HMW): emphatic serif treatment
+  if (statement && body.length === 1) {
+    return <p className="case-statement">{body[0]}</p>
+  }
   return body.map((para, i) => <p key={i} className="case-p">{para}</p>)
 }
 
@@ -62,18 +66,39 @@ function ScreensList({ screens }) {
   )
 }
 
+// Horizontal pipeline: steps as chips connected by arrows
 function FlowList({ flows }) {
   if (!flows) return null
   return (
-    <div className="flow-list">
+    <div className="fw-block flow-list">
       {flows.map((f, i) => (
-        <div key={i} className="flow-item">
-          <h4 className="flow-name">{f.name}</h4>
-          <ol className="flow-steps">
-            {f.steps.map((step, j) => <li key={j}>{step}</li>)}
+        <div key={i} className="flow-pipeline">
+          {f.name && <span className="flow-name">{f.name}</span>}
+          <ol className="pipeline">
+            {f.steps.map((step, j) => <li key={j} className="pipeline-step">{step}</li>)}
           </ol>
         </div>
       ))}
+    </div>
+  )
+}
+
+// Two labeled panels side by side — before/after or in-scope/out-of-scope
+function DualPanel({ dual }) {
+  if (!dual) return null
+  const Col = ({ side }) => (
+    <div className={`dual-col tone-${side.tone || 'neutral'}`}>
+      <span className="dual-label">{side.label}</span>
+      <ul className="dual-list">
+        {side.items.map((it, i) => <li key={i}>{it}</li>)}
+      </ul>
+    </div>
+  )
+  return (
+    <div className={`fw-block dual-panel ${dual.arrow ? 'has-arrow' : ''}`}>
+      <Col side={dual.left} />
+      {dual.arrow && <div className="dual-arrow" aria-hidden="true">→</div>}
+      <Col side={dual.right} />
     </div>
   )
 }
@@ -150,18 +175,62 @@ function StatsList({ stats }) {
 
 /* ─── Full-width content components (outside 720px column) ───── */
 
+// Colorize capability-matrix marks so the table reads as a visualization
+function Cell({ value }) {
+  if (value === '✓') return <span className="cell-yes" aria-label="支持">✓</span>
+  if (value === '✗') return <span className="cell-no" aria-label="不支持">✗</span>
+  return value
+}
+
+// Labeled info groups from the portfolio deck (e.g. "Core Advantages", "设计目标")
+function InfoGroups({ groups }) {
+  if (!groups) return null
+  return (
+    <div className="fw-block info-groups">
+      {groups.map((g, i) => (
+        <div key={i} className="info-group">
+          <span className="info-group-label">{g.label}</span>
+          <ul className="info-group-list">
+            {g.items.map((it, j) => <li key={j}>{it}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function SwatchList({ swatches }) {
+  if (!swatches) return null
+  return (
+    <div className="fw-block swatch-row">
+      {swatches.map((s, i) => (
+        <div key={i} className="swatch-item">
+          <div className="swatch-chip" style={{ background: s.hex }} />
+          <div className="swatch-meta">
+            <span className="swatch-label">{s.label}</span>
+            <span className="swatch-hex">{s.hex}</span>
+            <span className="swatch-note">{s.note}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function TableBlock({ headers, rows, caption }) {
   if (!headers) return null
   return (
     <div className="fw-block table-wrap">
-      <table className="case-table">
+      <table className="case-table case-matrix">
         <thead>
           <tr>{headers.map((h, i) => <th key={i}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((row, i) => (
             <tr key={i}>
-              {row.map((cell, j) => <td key={j}>{cell}</td>)}
+              {row.map((cell, j) => (
+                <td key={j} className={j === 0 ? 'row-head' : ''}><Cell value={cell} /></td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -204,14 +273,16 @@ function ComparisonTable({ comparison }) {
   if (!comparison) return null
   return (
     <div className="fw-block table-wrap">
-      <table className="case-table">
+      <table className="case-table case-compare">
         <thead>
           <tr>{comparison.headers.map((h, i) => <th key={i}>{h}</th>)}</tr>
         </thead>
         <tbody>
           {comparison.rows.map((row, i) => (
             <tr key={i}>
-              {row.map((cell, j) => <td key={j}>{cell}</td>)}
+              {row.map((cell, j) => (
+                <td key={j} className={j === 0 ? 'row-head' : ''}>{cell}</td>
+              ))}
             </tr>
           ))}
         </tbody>
@@ -285,9 +356,9 @@ function CardsList({ cards }) {
       {cards.map((c, i) => (
         <div key={i} className="why-card">
           <h4 className="why-card-title">{c.title}</h4>
-          <p className="why-card-sub">{c.subtitle}</p>
+          {c.subtitle && <p className="why-card-sub">{c.subtitle}</p>}
           <p className="why-card-desc">{c.desc}</p>
-          <p className="why-card-target">{c.target}</p>
+          {c.target && <p className="why-card-target">{c.target}</p>}
         </div>
       ))}
     </div>
@@ -300,30 +371,39 @@ function CaseSection({ section }) {
   const isHighlight = section.highlight
   // These components "own" the caption, so don't repeat it in narrow
   const captionOwnedByFw = section.type === 'table' || section.steps
+  // Split "03 — 标题" into a big number element + clean title for stronger separation
+  const m = section.heading.match(/^(\d+)\s*—\s*(.+)$/)
+  const num = m ? m[1] : null
+  const title = m ? m[2] : section.heading
 
   return (
     <section className={`case-section ${isHighlight ? 'case-section--highlight' : ''}`}>
 
-      {/* ── Section heading — full container width, text-align center ── */}
-      <h2 className="case-section-heading">{section.heading}</h2>
+      {/* ── Section head: big number + eyebrow + centered title ── */}
+      <div className="section-head">
+        {num && <span className="section-num">{num}</span>}
+        {section.eyebrow && <span className="section-eyebrow">{section.eyebrow}</span>}
+        <h2 className="case-section-heading">{title}</h2>
+        {section.subheading && <p className="section-subheading">{section.subheading}</p>}
+      </div>
 
-      {/* ── Narrow text column (720px centered) ── */}
+      {/* ── Narrow text column (centered) ── */}
       <div className="narrow">
         {section.type === 'research' && section.method && (
           <p className="case-method">{section.method}</p>
         )}
 
-        <SectionBody body={section.body} />
+        {/* Stats lead the section (data first, commentary after) */}
+        <StatsList stats={section.stats} />
+        <SectionBody body={section.body} statement={isHighlight} />
         <QuoteBlock quotes={section.quotes} />
         <PainPoints painPoints={section.painPoints} />
         <RetainedList retained={section.retained} />
         <ScreensList screens={section.screens} />
-        <FlowList flows={section.flows} />
         <DecisionList decisions={section.decisions} />
         <FindingsList findings={section.findings} />
         <PriorityList priority={section.priority} />
         <ProblemsList problems={section.problems} />
-        <StatsList stats={section.stats} />
 
         {section.architecture && (
           <div className="arch-bar"><code>{section.architecture}</code></div>
@@ -348,14 +428,18 @@ function CaseSection({ section }) {
       {section.type === 'table' && (
         <TableBlock headers={section.headers} rows={section.rows} caption={section.caption} />
       )}
+      {section.swatches && <SwatchList swatches={section.swatches} />}
       {section.journeys && <JourneyMaps journeys={section.journeys} />}
       {section.comparison && <ComparisonTable comparison={section.comparison} />}
       {section.strategies && <StrategyTable strategies={section.strategies} />}
       {section.competitors && (
         <CompetitorsList competitors={section.competitors} insight={section.insight} />
       )}
+      {section.flows && <FlowList flows={section.flows} />}
+      {section.dual && <DualPanel dual={section.dual} />}
       {section.steps && <StepsList steps={section.steps} caption={section.caption} />}
       {section.cards && <CardsList cards={section.cards} />}
+      {section.infoGroups && <InfoGroups groups={section.infoGroups} />}
     </section>
   )
 }
@@ -393,12 +477,14 @@ export default function CasePage({ data }) {
           </div>
 
           {/* ④ TL;DR — in narrow */}
-          <div className="narrow">
-            <div className="case-tldr">
-              <p className="tldr-label">TL;DR</p>
-              <p className="tldr-body">{data.tldr}</p>
+          {data.tldr && (
+            <div className="narrow">
+              <div className="case-tldr">
+                <p className="tldr-label">Overview</p>
+                <p className="tldr-body">{data.tldr}</p>
+              </div>
             </div>
-          </div>
+          )}
 
           {/* ⑤ Sections */}
           {data.sections.map(section => (
